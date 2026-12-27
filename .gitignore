@@ -1,0 +1,24 @@
+# The source repository is an allowlist. Build inputs, machine data, captures,
+# generated files and executables stay outside Git.
+*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/第三方说明.txt
+!/src/
+!/src/*.cs
+!/src/app.manifest
+!/licenses/
+!/licenses/*.txt
+!/docs/
+!/docs/*.md
+!/tests/
+!/tests/*.cs
+!/tests/*.ps1
+!/tests/*.py
+!/tests/*.java
+!/tools/
+!/tools/*.ps1
+!/tools/*.cs
+!/tools/*.py
