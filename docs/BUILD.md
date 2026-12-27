@@ -1,5 +1,9 @@
 # 构建与校验
 
+[返回首页](../README.md) · [第三方许可与源码获取](THIRD_PARTY.md) · [验证范围](TESTS.md)
+
+[发布页](https://github.com/akiyamakrina-tech/RedstoneLink/releases/tag/v4.0.0)的 `RedstoneLink.exe` 可用于下文的 `-FromBundle`。单独提供的 `EasyTier-source-f7186de7.zip` 是上游源码归档，供阅读和按上游流程构建。此处 `-Archive` 参数只接受固定摘要的 **Windows 二进制归档**。
+
 在 Windows x64 使用 PowerShell 7.4 或更高版本、.NET Framework 4.8/4.8.1、WPF 和系统自带的 .NET Framework C# 编译器。此次测试环境为 PowerShell 7.6.9、随附 Roslyn 5.0、.NET Framework 4.8.1。无需管理员权限或额外常驻服务。
 
 ## 从固定上游构建
