@@ -28,8 +28,9 @@ internal static class ReleaseCheck {
   using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(input)).Replace("-","");
  }
  static void Payload(Assembly a){
-  var doc=new Dictionary<string,string>{{"RedstoneLink-Community.txt","LICENSE"},{"RedstoneLink-4-第三方说明.txt","第三方说明.txt"},
+  var doc=new Dictionary<string,string>{{"MineKnock-Community.txt","LICENSE"},{"MineKnock-4-第三方说明.txt","第三方说明.txt"},
    {"LICENSE.txt","licenses/EasyTier-LGPL-3.0.txt"},{"GPL-3.0.txt","licenses/GPL-3.0.txt"}};
+  Need(a.GetName().Name=="MineKnock","assembly branding");
   Need(a.GetManifestResourceNames().Length==6,"extra resources");
   foreach(var pair in doc){
    var expected=Encoding.UTF8.GetBytes(File.ReadAllText(pair.Value).Replace("\r",""));
@@ -40,6 +41,8 @@ internal static class ReleaseCheck {
   Need(a.EntryPoint.DeclaringType.Name=="AppEntry"&&a.GetType("Redstone.LabMode")==null&&
     a.GetType("Redstone.Node")==null&&a.GetType("Redstone.Example")==null,"debug/test entry");
   // Verify compiled runtime metadata, not just bundle bytes.
+  var docs=a.GetType("Redstone.Desk",true).GetField("SourcePage",BindingFlags.NonPublic|BindingFlags.Static);
+  Need(docs!=null && (string)docs.GetRawConstantValue()=="https://github.com/akiyamakrina-tech/MineKnock/blob/v4.0.0/docs/THIRD_PARTY.md","wrong public source destination");
   var type=a.GetType("Redstone.RuntimeFiles",true);
   var assets=(Array)type.GetField("Assets",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
   Need(assets.Length==6,"runtime asset count");
@@ -83,14 +86,23 @@ internal static class ReleaseCheck {
     Press(w,"小队管理");
     Need(Tree<TextBlock>(w).Any(t=>t.Text=="获批设备"),"device list");
     Press(w,"关闭");
-    Press(w,"使用帮助");Press(w,"关闭");
+    Need(w.Title=="MineKnock"&&Tree<TextBlock>(w).Any(t=>t.Text=="MineKnock"),"window branding");
+    Press(w,"使用帮助");Press(w,"许可与源码");
+    Need(Tree<TextBlock>(w).Any(t=>t.Text=="第三方许可与源码"),"source page");
+    Press(w,"许可原文");
+    foreach(var pair in new Dictionary<string,string>{{"LGPL v3","licenses/EasyTier-LGPL-3.0.txt"},{"GPL v3","licenses/GPL-3.0.txt"},{"社区许可","LICENSE"},{"组件说明","第三方说明.txt"}}){
+     Press(w,pair.Key);
+     string expected=File.ReadAllText(pair.Value).Replace("\r","");
+     Need(Tree<TextBox>(w).Any(t=>t.IsReadOnly&&t.Text.Replace("\r","")==expected),"offline notices");
+    }
+    Press(w,"返回说明");Press(w,"返回帮助");Press(w,"关闭");
     var snapshot=service.GetMethod("Snapshot").Invoke(hub,null);
     foreach(var key in new[]{"Network","Sharing","Active","Enrolling"})
      Need(!(bool)snapshot.GetType().GetField(key).GetValue(snapshot),"unrequested networking");
     w.Close();
    }
   }
-  Console.WriteLine("PASS release assembly offscreen desktop, two starts, help, privacy cancel and no network consent");
+  Console.WriteLine("PASS release assembly offscreen desktop, two starts, branded window, offline licenses, help, privacy cancel and no network consent");
   app.Shutdown();
  }
  [STAThread] static int Main(string[] args){

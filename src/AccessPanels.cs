@@ -20,7 +20,7 @@ internal sealed partial class Desk {
  void Privacy(Action proceed){
   var c=Dialog("连接与隐私",Shield,428,548);
   Txt(c,"仅在你同意后联网",27,80,461,18,TextC,true);
-  Lines(c,"联机使用 EasyTier 和公共发现节点。队友、拿到邀请的人及相关网络服务可能接触你的公网 IP、网络地址和连接时间。无法保证每次都能直连。",27,115,490);
+  Lines(c,"联机使用 EasyTier。队友、拿到邀请的人及网络服务可能获知你的公网 IP 和连接时间。公共节点可能因大量用户同时联机而拥堵、限流或停服，导致邀请超时或掉线。",27,115,490);
   Box(c,26,206,496,117,11,"112130");
   At(c,Symbol(LockPath,17,Mint),43,223);
   Txt(c,"只和信任的人组队",73,222,420,14,Mint,true);

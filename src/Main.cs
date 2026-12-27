@@ -26,6 +26,7 @@ internal static class AppEntry {
 #if LAB
   LabMode.Set(args);
 #endif
+  // Retain the original mutex to rule out concurrent writes by older builds.
   string name=@"Local\Redstone.Link.Desktop.V3";
 #if LAB
   name+=LabMode.Dir.Replace("\\","").Replace(":","");
@@ -34,6 +35,7 @@ internal static class AppEntry {
   using(var mutex=new Mutex(true,name,out created)){
    if(!created){
     IntPtr w=FindWindow(null,Desk.Caption);
+    if(w==IntPtr.Zero)w=FindWindow(null,"红石联机");
     if(w!=IntPtr.Zero){ShowWindow(w,9);SetForegroundWindow(w);}return;
    }
    try{
@@ -59,7 +61,7 @@ internal static class AppEntry {
 }
 
 internal sealed partial class Desk:Window {
- public const string Caption="红石联机";
+ public const string Caption="MineKnock";
  const string Bg="0F1621",Card="172230",Line="253344",TextC="EFF6FF",Muted="A2B6C9",Mint="77F0CC",High="CFF0FE",Amber="FFD495";
  const double W=948,H=614;
  readonly IService service;

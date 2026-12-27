@@ -1,8 +1,10 @@
-红石联机 4.0.0 · 第三方组件与源码
+MineKnock 4.0.0 · 第三方组件与源码
 
-自有部分适用随附的 RedstoneLink-Community.txt。下列独立程序不受自有许可的商用或特定主体限制。
+自有部分适用随附的 MineKnock-Community.txt。下列独立程序不受自有许可的商用或特定主体限制。
+本版许可与源码页   https://github.com/akiyamakrina-tech/MineKnock/blob/v4.0.0/docs/THIRD_PARTY.md
+本版随附源码下载   https://github.com/akiyamakrina-tech/MineKnock/releases/download/v4.0.0/EasyTier-source-f7186de7.zip
 EasyTier 项目   https://github.com/EasyTier/EasyTier
-红石联机调用未修改的 easytier-core.exe 与 easytier-cli.exe，通过进程、套接字和标准输入输出交互。
+MineKnock 调用未修改的 easytier-core.exe 与 easytier-cli.exe，通过进程、套接字和标准输入输出交互。
 二进制来自 EasyTier 官方 Windows x86_64 Nightly，版本 2.7.2-f7186de7-20261226。
 原始发布页   https://github.com/EasyTier/EasyTier/releases/tag/nightly
 原始压缩包 SHA-256   76B2B9F0E47AEAC7777582253BA8092018FAD71F33F71A73153CA9890311CCD4
@@ -13,5 +15,6 @@ EasyTier 项目   https://github.com/EasyTier/EasyTier
 这些程序可单独提取、运行、修改及按其许可再发布。联机工具只自动运行固定校验值的程序。
 使用修改的组件可按源代码仓库构建文档更新校验值并重新构建。程序本身不会自动下载更新。
 
+公共节点可能因用户激增而限流、断线或停服，详情见 https://github.com/akiyamakrina-tech/MineKnock/blob/v4.0.0/docs/PUBLIC_NODES.md
 本工具与 Minecraft、Mojang、Microsoft、EasyTier 无官方隶属关系。
 安装包不包含游戏客户端、游戏账号、地图、模组、材质、光影或预设的小队凭据。

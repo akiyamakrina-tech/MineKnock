@@ -41,7 +41,7 @@ public static class BuildCompiler {
   var options=new CSharpCompilationOptions(OutputKind.WindowsApplication,
     optimizationLevel:OptimizationLevel.Release,platform:Platform.X64,mainTypeName:"Redstone.AppEntry",
     deterministic:true,concurrentBuild:false);
-  var app=CSharpCompilation.Create("RedstoneLink",code,refs.Select(p=>MetadataReference.CreateFromFile(p)),options);
+  var app=CSharpCompilation.Create("MineKnock",code,refs.Select(p=>MetadataReference.CreateFromFile(p)),options);
   var resources=names.Zip(paths,(name,file)=>new ResourceDescription("Redstone.Files."+name,()=>File.OpenRead(file),true)).ToList();
   using var manifest=File.OpenRead(Path.Combine(root,"src","app.manifest"));
   using var icon=File.OpenRead(Path.Combine(temp,"icon.ico"));

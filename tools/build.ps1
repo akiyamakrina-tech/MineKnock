@@ -71,8 +71,8 @@ try{
 $notices=[ordered]@{
  'LICENSE.txt'='licenses/EasyTier-LGPL-3.0.txt'
  'GPL-3.0.txt'='licenses/GPL-3.0.txt'
- 'RedstoneLink-Community.txt'='LICENSE'
- 'RedstoneLink-4-第三方说明.txt'='第三方说明.txt'
+ 'MineKnock-Community.txt'='LICENSE'
+ 'MineKnock-4-第三方说明.txt'='第三方说明.txt'
 }
 $compiled=[Collections.Generic.List[string]]::new()
 foreach($pair in $notices.GetEnumerator()){
@@ -96,13 +96,13 @@ if($LASTEXITCODE){throw 'Icon build failed.'}
 if($LASTEXITCODE){throw 'Icon generation failed.'}
 $refs=@('mscorlib','System','System.Core','System.Xaml','System.Security','System.Web.Extensions','System.Xml','System.Drawing','System.IO.Compression')|ForEach-Object {Join-Path $fx "$_.dll"}
 $refs+=$wpf
-$app=Join-Path $temp 'RedstoneLink.exe'
+$app=Join-Path $temp 'MineKnock.exe'
 [BuildCompiler]::Compile($root,$app,$temp,$names.ToArray(),$paths.ToArray(),[string[]]$refs)
 foreach($info in $expected){
  if((Get-BytesHash ([BuildCompiler]::Recover($app,$info[0],$info[1]))) -ne $info[2]){throw 'Final packaged engine differs.'}
 }
-$final=Join-Path $dest '红石联机.exe'
+$final=Join-Path $dest 'MineKnock.exe'
 [IO.File]::Copy($app,$final,$true)
 $sum=(Get-FileHash -LiteralPath $final).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText((Join-Path $dest 'SHA256SUMS.txt'),"$sum  红石联机.exe"+[char]10,[Text.UTF8Encoding]::new($false))
-Write-Output "OK $sum  红石联机.exe"
+[IO.File]::WriteAllText((Join-Path $dest 'SHA256SUMS.txt'),"$sum  MineKnock.exe"+[char]10,[Text.UTF8Encoding]::new($false))
+Write-Output "OK $sum  MineKnock.exe"

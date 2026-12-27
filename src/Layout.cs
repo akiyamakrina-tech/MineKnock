@@ -28,9 +28,9 @@ internal sealed partial class Desk {
   var title=Area(main,0,0,W,66);title.Background=Brushes.Transparent;
   title.MouseLeftButtonDown+=delegate(object s,MouseButtonEventArgs e){if(!e.Handled && e.ButtonState==MouseButtonState.Pressed)try{DragMove();}catch{}};
   At(title,Art.Image(Art.Mark(),31,31),24,17);
-  Txt(title,"红石联机",65,18,104,20,TextC,true);
-  Box(title,157,22,55,23,6,"1C2A39");
-  Txt(title,"v4.0.0",167,25,40,11,"B6CBDD",true);
+  Txt(title,Caption,65,18,123,20,TextC,true);
+  Box(title,190,22,55,23,6,"1C2A39");
+  Txt(title,"v4.0.0",200,25,40,11,"B6CBDD",true);
   Btn(title,"小队管理",619,15,106,36,Team,"ghost",Shield,13);
   Btn(title,"使用帮助",727,15,105,36,Guide,"ghost",Help,13);
   Box(title,845,24,1,18,0,Line);

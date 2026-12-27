@@ -43,7 +43,7 @@ internal sealed class Device:IDisposable {
  public void Write(BinaryWriter w){w.Write(storage.Length);w.Write(storage);}
  public static Device Create(){
   using(var key=new RSACng(2048)){
-   var req=new CertificateRequest("CN=RedstoneLink",key,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
+   var req=new CertificateRequest("CN=MineKnock",key,HashAlgorithmName.SHA256,RSASignaturePadding.Pkcs1);
    req.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.DigitalSignature|X509KeyUsageFlags.KeyEncipherment,true));
    req.CertificateExtensions.Add(new X509BasicConstraintsExtension(false,false,0,true));
    using(var c=req.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-2),DateTimeOffset.UtcNow.AddYears(10))){

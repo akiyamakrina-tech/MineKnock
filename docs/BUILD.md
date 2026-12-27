@@ -2,7 +2,7 @@
 
 [返回首页](../README.md) · [第三方许可与源码获取](THIRD_PARTY.md) · [验证范围](TESTS.md)
 
-[发布页](https://github.com/akiyamakrina-tech/RedstoneLink/releases/tag/v4.0.0)的 `RedstoneLink.exe` 可用于下文的 `-FromBundle`。单独提供的 `EasyTier-source-f7186de7.zip` 是上游源码归档，供阅读和按上游流程构建。此处 `-Archive` 参数只接受固定摘要的 **Windows 二进制归档**。
+[发布页](https://github.com/akiyamakrina-tech/MineKnock/releases/tag/v4.0.0)的 `MineKnock.exe` 可用于下文的 `-FromBundle`。单独提供的 `EasyTier-source-f7186de7.zip` 是上游源码归档，供阅读和按上游流程构建。此处 `-Archive` 参数只接受固定摘要的 **Windows 二进制归档**。
 
 在 Windows x64 使用 PowerShell 7.4 或更高版本、.NET Framework 4.8/4.8.1、WPF 和系统自带的 .NET Framework C# 编译器。此次测试环境为 PowerShell 7.6.9、随附 Roslyn 5.0、.NET Framework 4.8.1。无需管理员权限或额外常驻服务。
 
@@ -21,8 +21,8 @@
 如果上游更新了 Nightly，可以只读解析现有 EXE 的两个内嵌组件。解析器按名称、长度和固定 SHA-256 逐个验证，不执行输入的 EXE。桌面主程序与图标从源码重新编译，声明文件从当前工作树读取。
 
 ```powershell
-./tools/build.ps1 -FromBundle ./RedstoneLink.exe -Output ./rebuilt
-Get-FileHash -Algorithm SHA256 -LiteralPath ./rebuilt/红石联机.exe
+./tools/build.ps1 -FromBundle ./MineKnock.exe -Output ./rebuilt
+Get-FileHash -Algorithm SHA256 -LiteralPath ./rebuilt/MineKnock.exe
 ```
 
 主程序用固定顺序、相对文件名、确定性编译、固定入口与清单构建，不写 PDB。图标由 WPF 根据 `src/Art.cs` 和 `tools/IconWriter.cs` 生成。相同工具链、同源、同版输入在本机不同目录重建应产生相同 EXE 摘要。系统 WPF、压缩库、字体及编译器差异可能影响跨机器复现结果。校验文件为 `SHA256SUMS.txt`。校验和不能代替可信分发渠道或发布者数字签名。此构建未做 Authenticode 签名。
@@ -33,4 +33,4 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ./rebuilt/红石联机.exe
 
 ## 上传前检查
 
-运行 `python -B tools/audit.py --exe ./dist/红石联机.exe` 检查暂存区，提交后增加 `--head` 核对已提交内容与提交者邮箱。脚本输出文件名与问题类别，不输出命中的敏感内容。检查不能覆盖任意格式的秘密，也不能替代人工审阅。测试目录、运行配置、代码签名材料、本机路径和打包输出均不应进入 Git。
+运行 `python -B tools/audit.py --exe ./dist/MineKnock.exe` 检查暂存区，提交后增加 `--head` 核对已提交内容与提交者邮箱。脚本输出文件名与问题类别，不输出命中的敏感内容。检查不能覆盖任意格式的秘密，也不能替代人工审阅。测试目录、运行配置、代码签名材料、本机路径和打包输出均不应进入 Git。

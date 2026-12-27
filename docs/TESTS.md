@@ -14,7 +14,7 @@ python -B tests/rotation.py $engine
 python -B tests/window.py $engine
 python -B tests/expiry.py $engine
 ./build/lab/Preview.exe ./build/previews
-./build/lab/ReleaseCheck.exe ./dist/红石联机.exe
+./build/lab/ReleaseCheck.exe ./dist/MineKnock.exe
 ```
 
 运行每个命令后确认退出码为 0。等待过期的测试约需 10 分钟。可在 `tests/integration.py` 参数末尾加 `--minecraft` 以及本机可信的 26.4.1 实例目录，利用已安装的 Java 和游戏库运行原版局域网发现类。只在本机使用，不收集或分发游戏文件。其他版本未安装时相应测试会跳过。完整游戏实测需另有独立测试环境。
@@ -33,6 +33,10 @@ python -B tests/expiry.py $engine
 | 撤权与负载 | 第四条同设备游戏连接被拒，已有三条可用。4 台获批设备两次移除，各次撤销均覆盖保留的旧连接，未被移除者的原 TCP 流继续传输。错过换钥的离线设备可重新审批，不重复占位 |
 | 开关和界面 | 两个屏幕外 WPF 窗口实际触发同意联网、粘贴、审批、分享、最小化、还原、踢人、暂停。关闭源世界后分享关闭，关闭分享会切断所有版本的该房间连接 |
 | 成品 | 从固定归档与从成品提取上游组件分别构建，检查输出摘要。验证正式入口、程序集窗口、四份文本和两个程序，检查没有测试入口 |
+
+## 更名后的复测范围
+
+MineKnock 更名包在同一台 Windows 电脑上重新验证了原离线资料的兼容性、两个实际 WPF 窗口的入队与踢人、两次移除成员后的连接保留、五个 Java 版的局域网发现类，以及从本版 EXE 重建桌面程序。离线打开「使用帮助 → 许可与源码」时，测试把四份许可及说明逐字与构建输入比对。以下完整三人进服记录来自更名前的 V4 测试，不代表在三台异地电脑上做过同样的测试。
 
 ## 完整游戏的边界
 

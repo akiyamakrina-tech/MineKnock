@@ -50,7 +50,7 @@ internal sealed partial class RuntimeFiles:IDisposable {
   }catch(Exception ex){
    if(files!=null)files.Dispose();
    if(ex is LinkError)throw;
-   if(ex is InvalidDataException)throw new LinkError("程序文件校验失败，请重新获取完整的红石联机.exe。");
+   if(ex is InvalidDataException)throw new LinkError("程序文件校验失败，请重新获取完整的 MineKnock.exe。");
    throw new LinkError("联机组件准备失败。请检查本地存储空间、目录权限和安全软件记录，再点「刷新」。");
   }
  }
@@ -103,7 +103,7 @@ internal sealed partial class RuntimeFiles:IDisposable {
    }finally{if(created)try{File.Delete(tmp);}catch(IOException){}catch(UnauthorizedAccessException){}}
    if(found==null)found=Verified(path,asset);
   }
-  if(found==null)throw new LinkError("无法验证联机组件 "+asset.Name+"，请重新获取红石联机.exe。");
+  if(found==null)throw new LinkError("无法验证联机组件 "+asset.Name+"，请重新获取 MineKnock.exe。");
   leases.Add(found);
  }
  public void Dispose(){foreach(var f in leases)f.Dispose();leases.Clear();}

@@ -46,7 +46,8 @@ internal sealed partial class Desk {
   Team();SavePicture(dir,"devices");Dismiss();
   Kick(s.Members[1].Id,"海风");SavePicture(dir,"remove");Dismiss();
   Join();SavePicture(dir,"paste");Dismiss();
-  Guide();SavePicture(dir,"help");Dismiss();
+  Guide();SavePicture(dir,"help");Notices();SavePicture(dir,"notices");
+  NoticeDocument(1);SavePicture(dir,"lgpl");Dismiss();
   s.Hosting=true;s.Enrolling=true;s.Seconds=583;s.Request="等待好友使用";
   ShowRequest();SavePicture(dir,"invite");
   s.Seconds=525;s.Pending=new string('D',64);s.ApplicantName="紫晶";s.Check="A74B 3096 0ED8";
