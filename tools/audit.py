@@ -16,6 +16,7 @@ patterns={
     'personal email':rb'(?i)\b[a-z0-9._+-]+@(?!(?:users\.noreply\.github\.com|example\.(?:org|com))\b)[a-z0-9.-]+\.[a-z]{2,}\b'
 }
 roots={'.gitignore','.gitattributes','LICENSE','README.md','第三方说明.txt'}
+allowed_files=roots|{'CLAUDE.md','.claude/settings.json'}
 folders={'src':{'.cs','.manifest'},'tools':{'.cs','.ps1','.py'},'licenses':{'.txt'},
          'docs':{'.md'},'tests':{'.cs','.py','.ps1','.java'}}
 failures=[]
@@ -63,7 +64,7 @@ def main():
         name=path.decode('utf-8')
         seen.add(name)
         p=PurePosixPath(name)
-        if attrs.split()[0]!=b'100644' or not (name in roots or len(p.parts)==2 and p.suffix in folders.get(p.parts[0],{})):
+        if attrs.split()[0]!=b'100644' or not (name in allowed_files or len(p.parts)==2 and p.suffix in folders.get(p.parts[0],{})):
             failures.append((name,'path not permitted'))
         check(name,git('show',('HEAD:' if head else ':')+name))
     if not roots.issubset(seen): failures.append(('root','missing required notices'))

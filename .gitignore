@@ -5,6 +5,9 @@
 !/.gitattributes
 !/LICENSE
 !/README.md
+!/CLAUDE.md
+!/.claude/
+!/.claude/settings.json
 !/第三方说明.txt
 !/src/
 !/src/*.cs
